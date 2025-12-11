@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    container_name: telegram-case-bot
+    restart: unless-stopped
+
+    environment:
+      # Telegram Configuration
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_ADMIN_IDS=${TELEGRAM_ADMIN_IDS}
+
+      # Google Sheets Configuration
+      - GOOGLE_SHEETS_SPREADSHEET_ID=${GOOGLE_SHEETS_SPREADSHEET_ID}
+      # Option 1: Use JSON string directly
+      - GOOGLE_SERVICE_ACCOUNT_JSON=${GOOGLE_SERVICE_ACCOUNT_JSON:-}
+      # Option 2: Use file path (mount volume below)
+      - GOOGLE_SERVICE_ACCOUNT_FILE=${GOOGLE_SERVICE_ACCOUNT_FILE:-/app/credentials/service-account.json}
+
+      # Timezone Configuration
+      - LOCAL_TIMEZONE=${LOCAL_TIMEZONE:-America/Chicago}
+
+      # Processing Limits
+      - MAX_CASES_PER_MESSAGE=${MAX_CASES_PER_MESSAGE:-200}
+
+      # Health Check
+      - HEALTH_CHECK_ENABLED=${HEALTH_CHECK_ENABLED:-true}
+      - HEALTH_CHECK_PORT=${HEALTH_CHECK_PORT:-8080}
+
+      # Logging
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+
+    volumes:
+      # Option 2: Mount service account file
+      # Uncomment the line below and place your service-account.json in ./credentials/
+      # - ./credentials/service-account.json:/app/credentials/service-account.json:ro
+
+      # Optional: Mount logs directory
+      - ./logs:/app/logs
+
+    ports:
+      # Expose health check port
+      - "${HEALTH_CHECK_PORT:-8080}:8080"
+
+    # Resource limits (adjust as needed)
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.1'
+          memory: 128M
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

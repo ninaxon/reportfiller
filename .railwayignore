@@ -1,0 +1,50 @@
+# Railway ignore file - excludes files from deployment
+
+# Local development files
+.env
+.env.local
+*.log
+bot.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Testing
+.pytest_cache/
+tests/
+*.test.py
+
+# Documentation (optional - remove if you want docs deployed)
+*.md
+!README.md
+
+# Local credentials
+credentials/
+*.json.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+.claude/
+
+# Scripts (deployment uses Procfile/railway.json)
+scripts/
+start_bot.sh
+
+# Docker files (Railway doesn't need these)
+Dockerfile
+docker-compose.yml
+
+# Temporary files
+*.tmp
+*.bak
+BOT_RUNNING.txt
+STATUS.txt
+QUICK_REFERENCE.txt

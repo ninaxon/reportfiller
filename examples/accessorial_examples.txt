@@ -1,0 +1,429 @@
+================================================================================
+ACCESSORIAL CASE EXAMPLES
+================================================================================
+
+These examples demonstrate various formats and edge cases for accessorial
+submissions. Use /accessorial command followed by the case data.
+
+================================================================================
+EXAMPLE 1: Complete Single Case
+================================================================================
+
+TEAM: QC-West
+BRANCH: Dallas
+DSP: SuperDSP
+BROKER: FastBroker
+Load number: 12345
+DRIVER: John Doe
+LANE: TX->NY
+XTRA PAY: yes
+ACTION: Pickup delay
+AMOUNT: 150.00
+Started date: 2025-12-05 09:30
+Last updated date: 2025-12-05 10:00
+NOTES: Waited 2 hours at dock
+Closed By: Supervisor1
+QC Name: Niginaxon
+
+Expected: Success - All fields present
+
+
+================================================================================
+EXAMPLE 2: Multiple Cases (Blank Line Separator)
+================================================================================
+
+TEAM: QC-West
+Load number: 12345
+DRIVER: John Doe
+ACTION: Pickup delay
+AMOUNT: 150.00
+Started date: 2025-12-05 09:30
+
+TEAM: QC-East
+Load number: 12346
+DRIVER: Jane Roe
+ACTION: Fuel stop
+AMOUNT: 75.00
+Started date: 2025-12-05 10:15
+
+TEAM: QC-Central
+Load number: 12347
+DRIVER: Bob Smith
+ACTION: Detention
+AMOUNT: 200.00
+Started date: 2025-12-05 11:00
+
+Expected: Success - 3 cases inserted
+
+
+================================================================================
+EXAMPLE 3: Multiple Cases (--- Separator)
+================================================================================
+
+TEAM: QC-West
+Load number: 98001
+DRIVER: Alice Johnson
+ACTION: Layover
+AMOUNT: 300.50
+
+---
+
+TEAM: QC-East
+Load number: 98002
+DRIVER: Charlie Brown
+ACTION: TONU
+AMOUNT: 250.00
+
+---
+
+TEAM: QC-South
+Load number: 98003
+DRIVER: Diana Prince
+ACTION: Extra stop
+AMOUNT: 100.00
+
+Expected: Success - 3 cases inserted
+
+
+================================================================================
+EXAMPLE 4: Minimal Required Fields Only
+================================================================================
+
+Load number: MIN-001
+DRIVER: Test Driver
+ACTION: Test Action
+
+Expected: Success - Only required fields provided
+
+
+================================================================================
+EXAMPLE 5: Different Date Formats
+================================================================================
+
+TEAM: QC-West
+Load number: DATE-001
+DRIVER: Date Test 1
+ACTION: Test
+Started date: 2025-12-05 09:30
+Last updated date: 2025-12-05 10:00
+
+---
+
+Load number: DATE-002
+DRIVER: Date Test 2
+ACTION: Test
+Started date: 12/05/2025 09:30 AM
+Last updated date: 12/05/2025 10:00 AM
+
+---
+
+Load number: DATE-003
+DRIVER: Date Test 3
+ACTION: Test
+Started date: Jan 2 2025 15:04
+
+---
+
+Load number: DATE-004
+DRIVER: Date Test 4
+ACTION: Test
+Started date: 2025-12-05
+
+Expected: Success - All date formats parsed correctly
+
+
+================================================================================
+EXAMPLE 6: Amount Formats
+================================================================================
+
+Load number: AMT-001
+DRIVER: Amount Test 1
+ACTION: Test
+AMOUNT: 150.00
+
+---
+
+Load number: AMT-002
+DRIVER: Amount Test 2
+ACTION: Test
+AMOUNT: $1,250.50
+
+---
+
+Load number: AMT-003
+DRIVER: Amount Test 3
+ACTION: Test
+AMOUNT: 75
+
+---
+
+Load number: AMT-004
+DRIVER: Amount Test 4
+ACTION: Test
+AMOUNT: 1250.5
+
+Expected: Success - All amount formats parsed correctly
+
+
+================================================================================
+EXAMPLE 7: Extra Pay Variations
+================================================================================
+
+Load number: PAY-001
+DRIVER: Pay Test 1
+ACTION: Test
+XTRA PAY: yes
+
+---
+
+Load number: PAY-002
+DRIVER: Pay Test 2
+ACTION: Test
+XTRA PAY: Yes
+
+---
+
+Load number: PAY-003
+DRIVER: Pay Test 3
+ACTION: Test
+XTRA PAY: y
+
+---
+
+Load number: PAY-004
+DRIVER: Pay Test 4
+ACTION: Test
+XTRA PAY: no
+
+---
+
+Load number: PAY-005
+DRIVER: Pay Test 5
+ACTION: Test
+XTRA PAY: No
+
+Expected: Success - Yes/No normalized correctly
+
+
+================================================================================
+EXAMPLE 8: Field Name Variations
+================================================================================
+
+TEAM: QC-West
+LOAD NUMBER: VAR-001
+driver: Variation Test
+AcTiOn: Test Action
+
+---
+
+team: QC-East
+Load number: VAR-002
+DRIVER: Variation Test 2
+action: Test Action 2
+
+---
+
+TEAM: QC-Central
+load_id: VAR-003
+Driver: Variation Test 3
+ACTION: Test Action 3
+
+Expected: Success - Case-insensitive field names
+
+
+================================================================================
+EXAMPLE 9: Field Order Independence
+================================================================================
+
+ACTION: Reordered test
+Load number: ORDER-001
+DRIVER: Order Test
+
+---
+
+DRIVER: Order Test 2
+ACTION: Reordered test 2
+Load number: ORDER-002
+
+Expected: Success - Order doesn't matter
+
+
+================================================================================
+EXAMPLE 10: Missing Required Field (ERROR CASE)
+================================================================================
+
+TEAM: QC-West
+BRANCH: Dallas
+AMOUNT: 150.00
+NOTES: Missing load number and driver
+
+Expected: FAIL - Missing required fields: load_number, driver, action
+
+
+================================================================================
+EXAMPLE 11: Partial Batch Failure
+================================================================================
+
+Load number: BATCH-001
+DRIVER: Valid Case 1
+ACTION: Test Action
+
+---
+
+TEAM: QC-West
+NOTES: Invalid - missing required fields
+
+---
+
+Load number: BATCH-003
+DRIVER: Valid Case 3
+ACTION: Test Action
+
+Expected: 2 successful, 1 failed (block #2 - missing required fields)
+
+
+================================================================================
+EXAMPLE 12: Unicode and Special Characters
+================================================================================
+
+TEAM: QC-México
+Load number: UNI-001
+DRIVER: José García
+ACTION: Pickup délai
+AMOUNT: €150.00
+NOTES: Special chars: & < > " ' \n Test
+
+Expected: Success - Unicode handled correctly
+
+
+================================================================================
+EXAMPLE 13: Empty Optional Fields
+================================================================================
+
+Load number: EMPTY-001
+DRIVER: Empty Fields Test
+ACTION: Test Action
+BRANCH:
+DSP:
+BROKER:
+NOTES:
+Closed By:
+
+Expected: Success - Empty optional fields are okay
+
+
+================================================================================
+EXAMPLE 14: Very Long Notes Field
+================================================================================
+
+Load number: LONG-001
+DRIVER: Long Text Test
+ACTION: Test Action
+NOTES: This is a very long notes field that contains multiple sentences and detailed information about what happened during this load. The driver waited for an extended period of time at the facility. There were multiple issues with the dock assignment. The staff was unhelpful. Eventually everything was resolved but it took much longer than expected. This resulted in additional charges being applied to the load.
+
+Expected: Success - Long text fields handled
+
+
+================================================================================
+EXAMPLE 15: Whitespace Handling
+================================================================================
+
+Load number:   SPACE-001
+DRIVER:  Whitespace Test
+ACTION:    Test Action
+
+Expected: Success - Extra whitespace trimmed
+
+
+================================================================================
+EXAMPLE 16: Mixed Separators
+================================================================================
+
+Load number: MIX-001
+DRIVER: Mixed Sep 1
+ACTION: Test
+
+---
+
+Load number: MIX-002
+DRIVER: Mixed Sep 2
+ACTION: Test
+
+
+Load number: MIX-003
+DRIVER: Mixed Sep 3
+ACTION: Test
+
+---
+
+Load number: MIX-004
+DRIVER: Mixed Sep 4
+ACTION: Test
+
+Expected: Success - All separators work
+
+
+================================================================================
+EXAMPLE 17: Duplicate Submission Test
+================================================================================
+
+Step 1: Submit this case:
+
+Load number: DUP-001
+DRIVER: Duplicate Test
+ACTION: Original submission
+AMOUNT: 100.00
+Started date: 2025-12-05 10:00
+
+Step 2: Submit the EXACT SAME case again:
+
+Load number: DUP-001
+DRIVER: Duplicate Test
+ACTION: Original submission
+AMOUNT: 100.00
+Started date: 2025-12-05 10:00
+
+Expected:
+- First submission: Success (1 inserted)
+- Second submission: 0 inserted, 1 duplicate skipped
+
+
+================================================================================
+EXAMPLE 18: Real-World Complex Scenario
+================================================================================
+
+TEAM: QC-West
+BRANCH: Dallas
+DSP: Swift Transport
+BROKER: C.H. Robinson
+Load number: REAL-2025-001
+DRIVER: Michael Johnson
+LANE: TX-Dallas -> NY-Buffalo
+XTRA PAY: yes
+ACTION: Detention + Layover
+AMOUNT: 450.00
+Started date: 2025-12-05 08:00
+Last updated date: 2025-12-05 14:30
+NOTES: Driver detained at shipper for 4 hours due to loading equipment failure. Forced layover in Memphis due to hours of service. Additional charges approved by broker. Receipts attached to load file. Customer notified of delay.
+Closed By: Supervisor Sarah Williams
+QC Name: Niginaxon
+
+---
+
+TEAM: QC-East
+BRANCH: Atlanta
+DSP: Landstar
+BROKER: TQL
+Load number: REAL-2025-002
+DRIVER: Sandra Martinez
+LANE: GA-Atlanta -> FL-Miami
+XTRA PAY: no
+ACTION: TONU (Truck Ordered Not Used)
+AMOUNT: 350.00
+Started date: 2025-12-05 06:00
+Last updated date: 2025-12-05 06:45
+NOTES: Arrived at pickup location on time. Shipper cancelled load after driver checked in. Driver released immediately. Broker agreed to TONU payment per contract terms.
+Closed By: Supervisor Mark Thompson
+QC Name: Niginaxon
+
+Expected: Success - 2 complex real-world cases inserted

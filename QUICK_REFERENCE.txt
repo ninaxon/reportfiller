@@ -1,0 +1,114 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║             TELEGRAM BOT - QUICK REFERENCE CARD                   ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  📱 TELEGRAM COMMANDS                                            ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  /start               - Welcome message and command list
+  /help                - Detailed help with examples
+  /accessorial         - Submit accessorial cases
+  /rejection           - Submit rejection cases
+  /not_our_trailer     - Submit not-our-trailer cases
+  /cancel              - Cancel current submission
+  /sync_schema         - [Admin] Verify spreadsheet schemas
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  📝 CASE FORMAT QUICK REFERENCE                                  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  ACCESSORIAL (Required: Load number, Driver, Action)
+  ────────────────────────────────────────────────────
+  Load number: 12345
+  DRIVER: John Doe
+  ACTION: Pickup delay
+  AMOUNT: 150.00
+
+  REJECTION (Required: Load ID, Driver, Status)
+  ────────────────────────────────────────────────────
+  LOAD ID: 98765
+  DRIVER: Jane Smith
+  STATUS: Rejected
+  REASON: Late arrival
+
+  NOT OUR TRAILER (Required: Load number, Driver, Trailer number)
+  ────────────────────────────────────────────────────
+  Load number: 11111
+  Driver: Bob Johnson
+  Trailer number: TRL-999
+  Status: Dropped
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  🔧 SYSTEM COMMANDS                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  Start Bot:
+  $ cd /Users/niginajuraeva/Documents/reportfiller
+  $ ./start_bot.sh
+
+  Test Connection:
+  $ ./scripts/migrate_schema.sh
+
+  Run Tests:
+  $ pytest
+
+  View Status:
+  $ cat STATUS.txt
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  🔗 IMPORTANT LINKS                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  Spreadsheet:
+  https://docs.google.com/spreadsheets/d/1vRg-RoITIETXroF9aZU5uNzLWoS8UTKrmw5Yi7-ENug/edit
+
+  Service Account Email:
+  qc-bot-access@feisty-album-465905-r4.iam.gserviceaccount.com
+
+  Health Check (when running):
+  http://localhost:8080/health
+  http://localhost:8080/stats
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  💡 TIPS & TRICKS                                                ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  ✓ Field order doesn't matter
+  ✓ Field names are case-insensitive
+  ✓ Submit multiple cases: separate with blank line or ---
+  ✓ Cancel anytime: send "cancel" or /cancel
+  ✓ Bot detects and prevents duplicates automatically
+  ✓ Check examples/ folder for 64 test scenarios
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  📚 DOCUMENTATION FILES                                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  START_HERE.md           ← Start here!
+  SETUP_INSTRUCTIONS.md   ← Step-by-step setup
+  STATUS.txt              ← Current configuration status
+  README.md               ← Complete documentation
+  examples/               ← Test scenarios
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  🆘 TROUBLESHOOTING                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  Problem: Bot doesn't respond
+  → Check if running: ps aux | grep bot.py
+
+  Problem: Permission denied
+  → Share spreadsheet with service account (see links above)
+
+  Problem: Can't connect to sheets
+  → Run: ./scripts/migrate_schema.sh to test
+
+  Problem: Need examples
+  → Check: examples/ folder for 64 scenarios
+
+  Full troubleshooting: See SETUP_INSTRUCTIONS.md
+
+╔═══════════════════════════════════════════════════════════════════╗
+║  Ready to start? Run: ./start_bot.sh                             ║
+╚═══════════════════════════════════════════════════════════════════╝

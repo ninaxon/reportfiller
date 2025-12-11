@@ -1,0 +1,523 @@
+================================================================================
+NOT OUR TRAILER CASE EXAMPLES
+================================================================================
+
+These examples demonstrate various formats and edge cases for not-our-trailer
+submissions. Use /not_our_trailer command followed by the case data.
+
+================================================================================
+EXAMPLE 1: Complete Single Case
+================================================================================
+
+Team: QC-West
+Branch OPS: Dallas Operations
+DSP: SuperDSP
+Load number: NOT-12345
+Driver: John Trailer
+Trailer owner: XYZ Logistics
+Trailer number: TRL-99999
+Drop Location: Dallas Terminal - Bay 5
+Drop Date: 2025-12-05 14:30
+Status: Dropped and logged
+
+Expected: Success - All fields present
+
+
+================================================================================
+EXAMPLE 2: Multiple Cases
+================================================================================
+
+Team: QC-West
+Load number: NOT-001
+Driver: Driver A
+Trailer number: TRL-001
+Status: Dropped
+
+---
+
+Team: QC-East
+Load number: NOT-002
+Driver: Driver B
+Trailer number: TRL-002
+Status: Dropped
+
+---
+
+Team: QC-Central
+Load number: NOT-003
+Driver: Driver C
+Trailer number: TRL-003
+Status: Dropped
+
+Expected: Success - 3 cases inserted
+
+
+================================================================================
+EXAMPLE 3: Minimal Required Fields
+================================================================================
+
+Load number: MIN-NOT-001
+Driver: Minimal Test
+Trailer number: TRL-MIN-001
+
+Expected: Success - Only required fields
+
+
+================================================================================
+EXAMPLE 4: Various Date Formats
+================================================================================
+
+Load number: DATE-NOT-001
+Driver: Date Test 1
+Trailer number: TRL-DATE-001
+Drop Date: 2025-12-05 14:30
+
+---
+
+Load number: DATE-NOT-002
+Driver: Date Test 2
+Trailer number: TRL-DATE-002
+Drop Date: 12/05/2025 2:30 PM
+
+---
+
+Load number: DATE-NOT-003
+Driver: Date Test 3
+Trailer number: TRL-DATE-003
+Drop Date: Jan 5 2025 14:30
+
+Expected: Success - All date formats parsed
+
+
+================================================================================
+EXAMPLE 5: Field Name Variations
+================================================================================
+
+Team: QC-West
+LOAD NUMBER: VAR-001
+driver: Variation Test 1
+TRAILER NUMBER: TRL-VAR-001
+
+---
+
+team: QC-East
+Load number: VAR-002
+DRIVER: Variation Test 2
+trailer number: TRL-VAR-002
+
+---
+
+TEAM: QC-Central
+load_id: VAR-003
+Driver: Variation Test 3
+Trailer: TRL-VAR-003
+
+Expected: Success - Case-insensitive and field variations
+
+
+================================================================================
+EXAMPLE 6: Branch OPS Field Variations
+================================================================================
+
+Team: QC-West
+Branch OPS: Dallas Ops
+Load number: OPS-001
+Driver: Ops Test 1
+Trailer number: TRL-OPS-001
+
+---
+
+Team: QC-East
+BranchOPS: Atlanta Ops
+Load number: OPS-002
+Driver: Ops Test 2
+Trailer number: TRL-OPS-002
+
+---
+
+Team: QC-Central
+OPS: Chicago Ops
+Load number: OPS-003
+Driver: Ops Test 3
+Trailer number: TRL-OPS-003
+
+---
+
+Team: QC-South
+Branch: Houston Ops
+Load number: OPS-004
+Driver: Ops Test 4
+Trailer number: TRL-OPS-004
+
+Expected: Success - Branch OPS field variations
+
+
+================================================================================
+EXAMPLE 7: Missing Required Field (ERROR)
+================================================================================
+
+Team: QC-West
+Load number: ERR-001
+Driver: Missing Trailer Test
+
+Expected: FAIL - Missing required field: trailer_number
+
+
+================================================================================
+EXAMPLE 8: Multiple Missing Fields (ERROR)
+================================================================================
+
+Team: QC-West
+Drop Location: Terminal
+
+Expected: FAIL - Missing required fields: load_number, driver, trailer_number
+
+
+================================================================================
+EXAMPLE 9: Partial Batch Failure
+================================================================================
+
+Load number: BATCH-NOT-001
+Driver: Valid Driver 1
+Trailer number: TRL-BATCH-001
+Status: Dropped
+
+---
+
+Team: QC-West
+Drop Location: Terminal
+Status: Invalid - missing required fields
+
+---
+
+Load number: BATCH-NOT-003
+Driver: Valid Driver 3
+Trailer number: TRL-BATCH-003
+Status: Dropped
+
+Expected: 2 successful, 1 failed (block #2)
+
+
+================================================================================
+EXAMPLE 10: Various Trailer Number Formats
+================================================================================
+
+Load number: TRL-FORMAT-001
+Driver: Format Test 1
+Trailer number: TRL-12345
+
+---
+
+Load number: TRL-FORMAT-002
+Driver: Format Test 2
+Trailer number: T-99999
+
+---
+
+Load number: TRL-FORMAT-003
+Driver: Format Test 3
+Trailer number: 123456
+
+---
+
+Load number: TRL-FORMAT-004
+Driver: Format Test 4
+Trailer number: ABC-XYZ-999
+
+Expected: Success - Various trailer number formats
+
+
+================================================================================
+EXAMPLE 11: Different Status Values
+================================================================================
+
+Load number: STAT-NOT-001
+Driver: Status Test 1
+Trailer number: TRL-STAT-001
+Status: Dropped
+
+---
+
+Load number: STAT-NOT-002
+Driver: Status Test 2
+Trailer number: TRL-STAT-002
+Status: Logged
+
+---
+
+Load number: STAT-NOT-003
+Driver: Status Test 3
+Trailer number: TRL-STAT-003
+Status: Recorded
+
+---
+
+Load number: STAT-NOT-004
+Driver: Status Test 4
+Trailer number: TRL-STAT-004
+Status: Pending Pickup
+
+Expected: Success - Various status values
+
+
+================================================================================
+EXAMPLE 12: Empty Optional Fields
+================================================================================
+
+Load number: EMPTY-NOT-001
+Driver: Empty Fields Test
+Trailer number: TRL-EMPTY-001
+Team:
+Branch OPS:
+DSP:
+Trailer owner:
+Drop Location:
+Status:
+
+Expected: Success - Empty optional fields allowed
+
+
+================================================================================
+EXAMPLE 13: Long Text Fields
+================================================================================
+
+Team: QC-Western Regional Operations Center
+Branch OPS: Dallas-Fort Worth Metropolitan Area Operations
+DSP: Super Long DSP Name Transport Solutions LLC
+Load number: LONG-NOT-001
+Driver: Alexander Montgomery Wellington III
+Trailer owner: International Logistics and Transportation Services Corporation
+Trailer number: TRL-LONG-12345-ALPHA-BETA
+Drop Location: Dallas Regional Distribution Center - Building 5, Bay 42, Dock Door 127, 1234 Industrial Parkway, Dallas, TX 75201
+Status: Successfully dropped and logged in facility management system with confirmation number
+
+Expected: Success - Long text fields handled
+
+
+================================================================================
+EXAMPLE 14: Unicode and Special Characters
+================================================================================
+
+Team: QC-México
+Branch OPS: Operaciones Monterrey
+DSP: Transporte José & Hijos
+Load number: UNI-NOT-001
+Driver: José María González
+Trailer owner: Sociedad López & Martínez
+Trailer number: MX-TRL-001
+Drop Location: Terminal México D.F.
+Status: Dejado y registrado
+
+Expected: Success - Unicode characters handled
+
+
+================================================================================
+EXAMPLE 15: Duplicate Submission Test
+================================================================================
+
+Step 1: Submit this case:
+
+Load number: DUP-NOT-001
+Driver: Duplicate Test Driver
+Trailer number: TRL-DUP-001
+Drop Date: 2025-12-05 14:00
+Status: Original submission
+
+Step 2: Submit the EXACT SAME case again:
+
+Load number: DUP-NOT-001
+Driver: Duplicate Test Driver
+Trailer number: TRL-DUP-001
+Drop Date: 2025-12-05 14:00
+Status: Original submission
+
+Expected:
+- First submission: Success (1 inserted)
+- Second submission: 0 inserted, 1 duplicate skipped
+
+
+================================================================================
+EXAMPLE 16: Real-World Complex Scenarios
+================================================================================
+
+Team: QC-West Regional Operations
+Branch OPS: Dallas-Fort Worth Operations Center
+DSP: Premier Transport Solutions LLC
+Load number: REAL-NOT-2025-001
+Driver: Michael "Mike" Anderson Sr.
+Trailer owner: ABC Logistics Corporation
+Trailer number: ABC-TRL-789456
+Drop Location: Dallas Regional Terminal - Building 3, South Yard, Bay 12, Gate Access Code: 4567
+Drop Date: 2025-12-05 14:45:00
+Status: Trailer dropped and secured. Driver obtained drop receipt #DR-2025-1234. Facility manager Bob Smith confirmed receipt via radio. Trailer contains 24 pallets of general freight. Scheduled for pickup by ABC driver on 12/07/2025. Yard check completed and trailer added to tracking system.
+
+---
+
+Team: QC-East Regional Operations
+Branch OPS: Atlanta Metropolitan Operations
+DSP: Southeastern Freight Carriers Inc.
+Load number: REAL-NOT-2025-002
+Driver: Jennifer Martinez-Rodriguez
+Trailer owner: Owner-Operator Independent (Driver-Owned)
+Trailer number: PRIV-TRL-2025-042
+Drop Location: Customer Facility - XYZ Manufacturing, 5678 Industrial Blvd, Marietta, GA 30062, Dock Door 8
+Drop Date: 2025-12-05 10:15:00
+Status: Not our trailer - Driver owns equipment. Trailer dropped at customer request for live unload starting Monday 12/08/2025. Customer signed drop agreement. Driver will retrieve empty trailer after unload complete (estimated 12/09/2025). Detention time tracking initiated per contract. Customer contact: John Davis, (404) 555-0123.
+
+---
+
+Team: QC-Central Regional Operations
+Branch OPS: Chicago Area Operations Hub
+DSP: Midwest Transport Network
+Load number: REAL-NOT-2025-003
+Driver: Robert "Bob" Thompson Jr.
+Trailer owner: Rental Equipment - PacLease
+Trailer number: PACLEASE-IL-99887
+Drop Location: Emergency Drop - Chicago Northside Terminal (Not Regular Facility), 1234 N. Industrial Ave, Chicago, IL 60601
+Drop Date: 2025-12-05 08:30:00
+Status: Emergency drop due to driver hours of service limit reached. Trailer contains time-sensitive pharmaceutical cargo, temperature-controlled. Facility security notified and monitoring. Reefer unit operational and connected to facility power (Bay 15, Power Unit #P-15). Replacement driver dispatched, ETA 11:00 AM. Cargo temperature log reviewed - maintaining required 2-8°C. Customer notified of delay, acknowledged. Load will continue with fresh driver.
+
+Expected: Success - 3 complex real-world cases
+
+
+================================================================================
+EXAMPLE 17: Drop Location Variations
+================================================================================
+
+Load number: LOC-001
+Driver: Location Test 1
+Trailer number: TRL-LOC-001
+Drop Location: Terminal A
+
+---
+
+Load number: LOC-002
+Driver: Location Test 2
+Trailer number: TRL-LOC-002
+Drop Location: 1234 Main St, Dallas, TX 75201
+
+---
+
+Load number: LOC-003
+Driver: Location Test 3
+Trailer number: TRL-LOC-003
+Drop Location: Customer facility - Bay 5
+
+---
+
+Load number: LOC-004
+Driver: Location Test 4
+Trailer number: TRL-LOC-004
+Drop Location: GPS: 32.7767° N, 96.7970° W
+
+Expected: Success - Various location formats
+
+
+================================================================================
+EXAMPLE 18: Edge Case - Short Values
+================================================================================
+
+Team: A
+Load number: 1
+Driver: B
+Trailer number: X
+
+Expected: Success - Short values are valid
+
+
+================================================================================
+EXAMPLE 19: Edge Case - Numbers Everywhere
+================================================================================
+
+Team: Team 123
+Branch OPS: Ops 456
+DSP: DSP-789
+Load number: 99999
+Driver: Driver #42
+Trailer owner: Owner 2025
+Trailer number: 12345
+Drop Location: Location 001
+Status: Status Code 200
+
+Expected: Success - Numbers in fields allowed
+
+
+================================================================================
+EXAMPLE 20: Whitespace Handling
+================================================================================
+
+Team:  QC-West
+Load number:   WS-NOT-001
+Driver:  Whitespace   Test
+Trailer number:   TRL-WS-001
+Drop Location:  Terminal   Bay   5
+
+Expected: Success - Extra whitespace handled
+
+
+================================================================================
+EXAMPLE 21: Mixed Separator Styles
+================================================================================
+
+Load number: SEP-001
+Driver: Separator Test 1
+Trailer number: TRL-SEP-001
+
+---
+
+Load number: SEP-002
+Driver: Separator Test 2
+Trailer number: TRL-SEP-002
+
+
+Load number: SEP-003
+Driver: Separator Test 3
+Trailer number: TRL-SEP-003
+
+---
+
+Load number: SEP-004
+Driver: Separator Test 4
+Trailer number: TRL-SEP-004
+
+Expected: Success - Mixed blank lines and --- separators
+
+
+================================================================================
+EXAMPLE 22: Trailer Owner Variations
+================================================================================
+
+Load number: OWN-001
+Driver: Owner Test 1
+Trailer number: TRL-OWN-001
+Trailer owner: Company Fleet
+
+---
+
+Load number: OWN-002
+Driver: Owner Test 2
+Trailer number: TRL-OWN-002
+Trailer owner: Leased Equipment
+
+---
+
+Load number: OWN-003
+Driver: Owner Test 3
+Trailer number: TRL-OWN-003
+Trailer owner: Owner Operator
+
+---
+
+Load number: OWN-004
+Driver: Owner Test 4
+Trailer number: TRL-OWN-004
+Trailer owner: Rental (PacLease)
+
+---
+
+Load number: OWN-005
+Driver: Owner Test 5
+Trailer number: TRL-OWN-005
+Trailer owner: Unknown
+
+Expected: Success - Various trailer ownership types

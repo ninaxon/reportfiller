@@ -1,0 +1,420 @@
+================================================================================
+REJECTION CASE EXAMPLES
+================================================================================
+
+These examples demonstrate various formats and edge cases for rejection
+submissions. Use /rejection command followed by the case data.
+
+================================================================================
+EXAMPLE 1: Complete Single Case
+================================================================================
+
+OPS: Operations Team Alpha
+DSP: SuperDSP
+BROKER: C.H. Robinson
+LOAD ID: REJ-12345
+DRIVER: John Anderson
+DRV TYPE: Company Driver
+STATUS: Rejected
+REASON: Failed inspection - brake issues
+TIMESTAMP: 2025-12-05 08:30
+PU APPT: 2025-12-05 10:00
+
+Expected: Success - All fields present
+
+
+================================================================================
+EXAMPLE 2: Multiple Rejections
+================================================================================
+
+OPS: Ops Team 1
+DSP: TransportDSP
+LOAD ID: REJ-001
+DRIVER: Mike Wilson
+STATUS: Rejected
+REASON: Late arrival
+
+---
+
+OPS: Ops Team 2
+DSP: FreightDSP
+LOAD ID: REJ-002
+DRIVER: Sarah Chen
+STATUS: Rejected
+REASON: Documentation incomplete
+
+---
+
+OPS: Ops Team 1
+DSP: LogisticsDSP
+LOAD ID: REJ-003
+DRIVER: Tom Rodriguez
+STATUS: Rejected
+REASON: Equipment not suitable
+
+Expected: Success - 3 cases inserted
+
+
+================================================================================
+EXAMPLE 3: Minimal Required Fields
+================================================================================
+
+LOAD ID: MIN-REJ-001
+DRIVER: Minimal Test
+STATUS: Rejected
+
+Expected: Success - Only required fields
+
+
+================================================================================
+EXAMPLE 4: Various Timestamp Formats
+================================================================================
+
+LOAD ID: TIME-001
+DRIVER: Time Test 1
+STATUS: Rejected
+TIMESTAMP: 2025-12-05 08:30:00
+
+---
+
+LOAD ID: TIME-002
+DRIVER: Time Test 2
+STATUS: Rejected
+TIMESTAMP: 12/05/2025 08:30 AM
+
+---
+
+LOAD ID: TIME-003
+DRIVER: Time Test 3
+STATUS: Rejected
+TIMESTAMP: Jan 5 2025 08:30
+
+Expected: Success - All timestamp formats parsed
+
+
+================================================================================
+EXAMPLE 5: Load ID Variations
+================================================================================
+
+LOAD ID: VAR-001
+DRIVER: Variation Test 1
+STATUS: Rejected
+
+---
+
+Load number: VAR-002
+DRIVER: Variation Test 2
+STATUS: Rejected
+
+---
+
+load_id: VAR-003
+DRIVER: Variation Test 3
+STATUS: Rejected
+
+---
+
+LoadID: VAR-004
+DRIVER: Variation Test 4
+STATUS: Rejected
+
+Expected: Success - Load ID field name variations
+
+
+================================================================================
+EXAMPLE 6: Case Insensitive Fields
+================================================================================
+
+ops: Operations
+dsp: TestDSP
+LOAD ID: CASE-001
+driver: Case Test
+STATUS: rejected
+reason: Test reason
+
+Expected: Success - Case-insensitive field names
+
+
+================================================================================
+EXAMPLE 7: Missing Required Field (ERROR)
+================================================================================
+
+OPS: Ops Team
+DSP: TestDSP
+LOAD ID: ERR-001
+REASON: Missing driver field
+
+Expected: FAIL - Missing required field: driver
+
+
+================================================================================
+EXAMPLE 8: Multiple Missing Fields (ERROR)
+================================================================================
+
+OPS: Ops Team
+DSP: TestDSP
+REASON: Missing load_id, driver, and status
+
+Expected: FAIL - Missing required fields: load_id, driver, status
+
+
+================================================================================
+EXAMPLE 9: Partial Batch Failure
+================================================================================
+
+LOAD ID: BATCH-001
+DRIVER: Valid Driver 1
+STATUS: Rejected
+REASON: Valid case
+
+---
+
+OPS: Ops Team
+REASON: Invalid - missing required fields
+
+---
+
+LOAD ID: BATCH-003
+DRIVER: Valid Driver 3
+STATUS: Rejected
+REASON: Valid case
+
+Expected: 2 successful, 1 failed (block #2)
+
+
+================================================================================
+EXAMPLE 10: Empty Optional Fields
+================================================================================
+
+LOAD ID: EMPTY-001
+DRIVER: Empty Test
+STATUS: Rejected
+OPS:
+DSP:
+BROKER:
+REASON:
+DRV TYPE:
+
+Expected: Success - Empty optional fields allowed
+
+
+================================================================================
+EXAMPLE 11: Long Reason Field
+================================================================================
+
+LOAD ID: LONG-001
+DRIVER: Long Reason Test
+STATUS: Rejected
+REASON: Load was rejected due to multiple compounding issues including driver arriving significantly late (over 2 hours), incomplete paperwork (missing BOL and insurance certificate), vehicle failing safety inspection (brake system issues and worn tires), and customer refusing to accept the shipment under these circumstances. Driver was notified and load was reassigned to another carrier.
+
+Expected: Success - Long text handled
+
+
+================================================================================
+EXAMPLE 12: Different Status Values
+================================================================================
+
+LOAD ID: STAT-001
+DRIVER: Status Test 1
+STATUS: Rejected
+
+---
+
+LOAD ID: STAT-002
+DRIVER: Status Test 2
+STATUS: Declined
+
+---
+
+LOAD ID: STAT-003
+DRIVER: Status Test 3
+STATUS: Cancelled
+
+---
+
+LOAD ID: STAT-004
+DRIVER: Status Test 4
+STATUS: Refused
+
+Expected: Success - Various status values
+
+
+================================================================================
+EXAMPLE 13: Driver Type Variations
+================================================================================
+
+LOAD ID: DRV-001
+DRIVER: Type Test 1
+DRV TYPE: Company Driver
+STATUS: Rejected
+
+---
+
+LOAD ID: DRV-002
+DRIVER: Type Test 2
+DRV TYPE: Owner Operator
+STATUS: Rejected
+
+---
+
+LOAD ID: DRV-003
+DRIVER: Type Test 3
+DRV TYPE: Lease
+STATUS: Rejected
+
+---
+
+LOAD ID: DRV-004
+DRIVER: Type Test 4
+DRV TYPE: Independent Contractor
+STATUS: Rejected
+
+Expected: Success - Various driver types
+
+
+================================================================================
+EXAMPLE 14: Unicode Characters
+================================================================================
+
+OPS: Operaciones México
+DSP: TransporteDSP
+LOAD ID: UNI-001
+DRIVER: José Hernández
+STATUS: Rechazado
+REASON: Documentación incompleta
+
+Expected: Success - Unicode handled
+
+
+================================================================================
+EXAMPLE 15: Duplicate Submission Test
+================================================================================
+
+Step 1: Submit this case:
+
+LOAD ID: DUP-REJ-001
+DRIVER: Duplicate Test Driver
+STATUS: Rejected
+REASON: Original submission
+TIMESTAMP: 2025-12-05 10:00
+
+Step 2: Submit the EXACT SAME case again:
+
+LOAD ID: DUP-REJ-001
+DRIVER: Duplicate Test Driver
+STATUS: Rejected
+REASON: Original submission
+TIMESTAMP: 2025-12-05 10:00
+
+Expected:
+- First submission: Success (1 inserted)
+- Second submission: 0 inserted, 1 duplicate skipped
+
+
+================================================================================
+EXAMPLE 16: Real-World Complex Scenarios
+================================================================================
+
+OPS: Operations - Southeast Region
+DSP: Premier Transport Solutions
+BROKER: Coyote Logistics
+LOAD ID: REAL-REJ-2025-001
+DRIVER: Robert "Bob" McAllister Jr.
+DRV TYPE: Company Driver - CDL Class A
+STATUS: Rejected - Failed Pre-Trip
+REASON: Vehicle failed pre-trip inspection conducted by facility safety officer. Multiple defects identified: driver-side mirror cracked, passenger-side tail light inoperative, tire tread depth below minimum requirement (3/32"). Driver was informed and directed to maintenance facility. Load was reassigned to backup driver with compliant vehicle. Incident report filed with safety department.
+TIMESTAMP: 2025-12-05 06:15:00
+PU APPT: 2025-12-05 08:00:00
+
+---
+
+OPS: Operations - Western Region
+DSP: West Coast Express LLC
+BROKER: TQL (Total Quality Logistics)
+LOAD ID: REAL-REJ-2025-002
+DRIVER: Maria Elena Gonzalez
+DRV TYPE: Owner Operator
+STATUS: Rejected - Documentation Issue
+REASON: Driver arrived with expired insurance certificate. Certificate expired 12/01/2025, current date 12/05/2025. Per company policy, cannot accept loads without current insurance verification. Driver contacted insurance agent to obtain updated certificate. Load held pending documentation. Customer notified of 2-hour delay. Updated certificate received at 10:45 AM, load accepted and proceeding.
+TIMESTAMP: 2025-12-05 08:30:00
+PU APPT: 2025-12-05 09:00:00
+
+---
+
+OPS: Operations - Central Region
+DSP: Midwest Freight Carriers
+BROKER: Landstar
+LOAD ID: REAL-REJ-2025-003
+DRIVER: David Thompson
+DRV TYPE: Lease Operator
+STATUS: Cancelled - Customer Request
+REASON: Customer cancelled load after driver was dispatched and en route to pickup location. Driver was 45 minutes from pickup when notification received. Driver turned around and returned to terminal. TONU (Truck Ordered Not Used) claim filed with broker. Broker authorized TONU payment per contract rate schedule. Driver reassigned to alternate load departing same day.
+TIMESTAMP: 2025-12-05 11:20:00
+PU APPT: 2025-12-05 13:00:00
+
+Expected: Success - 3 complex real-world rejection cases
+
+
+================================================================================
+EXAMPLE 17: Edge Case - Very Short Values
+================================================================================
+
+LOAD ID: 1
+DRIVER: A
+STATUS: X
+
+Expected: Success - Short values are valid
+
+
+================================================================================
+EXAMPLE 18: Edge Case - Numbers in Text Fields
+================================================================================
+
+OPS: Team 123
+DSP: DSP-2025-A
+LOAD ID: 99999
+DRIVER: Driver #42
+STATUS: Status Code 404
+REASON: Error code: ABC-123-XYZ
+
+Expected: Success - Numbers in text fields allowed
+
+
+================================================================================
+EXAMPLE 19: Multiple Appointments Formats
+================================================================================
+
+LOAD ID: APPT-001
+DRIVER: Appointment Test 1
+STATUS: Rejected
+PU APPT: 2025-12-05 08:00
+
+---
+
+LOAD ID: APPT-002
+DRIVER: Appointment Test 2
+STATUS: Rejected
+PU APPT: 12/05/2025 8:00 AM
+
+---
+
+LOAD ID: APPT-003
+DRIVER: Appointment Test 3
+STATUS: Rejected
+PU APPT: Jan 5 2025 8am
+
+Expected: Success - Various appointment time formats
+
+
+================================================================================
+EXAMPLE 20: Whitespace and Formatting
+================================================================================
+
+OPS:  Operations Team
+DSP:   TestDSP
+LOAD ID:   WS-001
+DRIVER:  Whitespace   Test
+STATUS:   Rejected
+REASON:   Extra   spaces   everywhere
+
+Expected: Success - Whitespace trimmed and handled
