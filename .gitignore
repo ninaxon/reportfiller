@@ -43,6 +43,7 @@ ENV/
 credentials/
 *.json
 !examples/*.json
+!railway.json
 
 # Logs
 *.log
